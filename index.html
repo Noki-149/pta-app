@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PTA 予定管理</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>PTA 予定管理</h1>
+      <button id="add-btn" class="icon-btn"><i class="fas fa-plus"></i></button>
+    </header>
+
+    <main class="app-content">
+      <!-- Search Bar -->
+      <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-input" placeholder="イベント名などで検索...">
+      </div>
+
+      <!-- Views -->
+      <section id="view-list" class="view active">
+        <!-- List components will go here -->
+      </section>
+
+      <section id="view-calendar" class="view hidden">
+        <div class="calendar-header">
+          <button id="prev-month" class="icon-btn"><i class="fas fa-chevron-left"></i></button>
+          <h2 id="calendar-month-year"></h2>
+          <button id="next-month" class="icon-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="calendar-grid-headers">
+          <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
+        </div>
+        <div id="calendar-days" class="calendar-days"></div>
+      </section>
+
+      <section id="view-log" class="view hidden">
+        <div class="log-header">
+          <button id="prev-log-month" class="icon-btn"><i class="fas fa-chevron-left"></i></button>
+          <h2 id="log-month-year"></h2>
+          <button id="next-log-month" class="icon-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="summary-card">
+          <div class="summary-title">活動時間の合計</div>
+          <div class="summary-time"><span id="monthly-time-total">0</span> 分</div>
+        </div>
+        <div id="log-list"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="list">
+        <i class="fas fa-list"></i>
+        <span>リスト</span>
+      </button>
+      <button class="nav-item" data-view="calendar">
+        <i class="far fa-calendar-alt"></i>
+        <span>カレンダー</span>
+      </button>
+      <button class="nav-item" data-view="log">
+        <i class="fas fa-history"></i>
+        <span>実施ログ</span>
+      </button>
+    </nav>
+
+    <!-- Add/Edit Modal (Hidden by default) -->
+    <div id="modal-overlay" class="hidden">
+      <div id="edit-modal" class="modal">
+        <header class="modal-header">
+          <h2 id="modal-title">予定の登録</h2>
+          <button id="close-modal-btn" class="icon-btn"><i class="fas fa-times"></i></button>
+        </header>
+        <div class="modal-body">
+          <form id="schedule-form">
+            <input type="hidden" id="event-id">
+            
+            <div class="form-group">
+              <label for="template-select">テンプレートから入力</label>
+              <select id="template-select">
+                <option value="">-- 未選択 --</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="event-date">日付 <span class="required">*</span></label>
+              <input type="date" id="event-date" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="event-name">イベント名 <span class="required">*</span></label>
+              <input type="text" id="event-name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="event-location">場所</label>
+              <input type="text" id="event-location">
+            </div>
+            
+            <div class="form-group">
+              <label for="event-memo">メモ</label>
+              <textarea id="event-memo" rows="2"></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="event-participants">参加者</label>
+              <input type="text" id="event-participants">
+            </div>
+            
+            <div class="form-group">
+              <label for="event-tags">タグ (カンマ区切りで複数可)</label>
+              <input type="text" id="event-tags" placeholder="例: 役員会, 重要">
+            </div>
+            
+            <div id="completion-section" class="hidden">
+              <div class="form-group checkbox-group">
+                <input type="checkbox" id="event-is-completed">
+                <label for="event-is-completed">完了として記録する</label>
+              </div>
+              
+              <div id="post-recording-fields" class="hidden">
+                <div class="form-group">
+                  <label for="event-implementation">実施内容（何をやったか）</label>
+                  <textarea id="event-implementation" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="event-time">所要時間（分）</label>
+                  <input type="number" id="event-time" min="0" placeholder="例: 60">
+                </div>
+                <div class="form-group">
+                  <label for="event-handover">次回への引き継ぎメモ</label>
+                  <textarea id="event-handover" rows="2"></textarea>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <footer class="modal-footer">
+          <button id="save-btn" class="btn btn-primary">保存</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
